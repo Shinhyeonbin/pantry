@@ -6,3 +6,16 @@
 window.PANTRY_CONFIG = {
   aiProxyUrl: ''
 };
+
+/* 가족 전용 링크: 주소 끝에 #code=가족코드 를 붙여 보내면,
+   그 링크로 처음 연 폰에 가족 코드가 저장되고 주소에서는 바로 지워져요.
+   (코드는 그 폰에만 저장되고 서버로 보내지지 않아요) */
+(function () {
+  try {
+    var m = /(?:^#|&)code=([^&]+)/.exec(location.hash || '');
+    if (!m) return;
+    var c = decodeURIComponent(m[1]).trim();
+    if (c) localStorage.setItem('pantry.aicode', c);
+    history.replaceState(null, '', location.pathname + location.search);
+  } catch (e) {}
+})();
